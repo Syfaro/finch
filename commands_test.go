@@ -54,3 +54,25 @@ func TestSimpleArgCommand(t *testing.T) {
 		t.Error("badMessage2 did not return false")
 	}
 }
+
+func TestSimpleArgCommandEdgeCases(t *testing.T) {
+	// No arguments given, none expected.
+	if !SimpleArgCommand("start", 0, "/start") {
+		t.Error("no args, 0 expected: did not return true")
+	}
+
+	// Repeated whitespace between arguments should still count 2 args.
+	if !SimpleArgCommand("start", 2, "/start arg1  arg2") {
+		t.Error("double space between args: did not return true")
+	}
+
+	// Repeated whitespace after the trigger, before the args.
+	if !SimpleArgCommand("start", 2, "/start  arg1 arg2") {
+		t.Error("double space after trigger: did not return true")
+	}
+
+	// Trailing whitespace should not add an argument.
+	if !SimpleArgCommand("start", 1, "/start arg1 ") {
+		t.Error("trailing space: did not return true")
+	}
+}
