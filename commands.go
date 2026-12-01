@@ -51,8 +51,8 @@ func SimpleArgCommand(trigger string, args int, message string) bool {
 	if len(matches) < 4 {
 		return false
 	}
-	// get the number of arguments (space seperated)
-	msgArgs := len(strings.Split(strings.Trim(matches[3], " "), " "))
+	// get the number of arguments (any whitespace seperated)
+	msgArgs := len(strings.Fields(matches[3]))
 	// return if the number of args we got matches the number expected
 	return args == msgArgs
 }
